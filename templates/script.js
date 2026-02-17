@@ -9,6 +9,7 @@ if (!localStorage.getItem('cookieRate')) {
     localStorage.setItem('cookieRate', Number(0))
 }
 
+//This is the effect of adding an upgrade.
 let cookieRate = localStorage.getItem('cookieRate');
 if (cookieRate > Number(0)) {
     let realRate = (1000) / (cookieRate);
@@ -24,8 +25,6 @@ function add() {
 
 }
 
-
-
 //Set article to value from local storage automatically upon refresh
 document.addEventListener('DOMContentLoaded', function() {
     document.querySelector('span').innerHTML = localStorage.getItem('counter');
@@ -37,6 +36,11 @@ function add_factory() {
     localStorage.setItem('cookieRate', Number(rate)+1);
 }
 
+//Increase the rate of cookie addition by 2 per second.
+function add_grandma() {
+    let rate = localStorage.getItem('cookieRate');
+    localStorage.setItem('cookieRate', Number(rate)+1);
+}
 
 //Set the counter to zero. For debugging purposes
 function set_to_zero() {
