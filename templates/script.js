@@ -1,6 +1,6 @@
-//add a variable 'counter' to local storage if it does not exist.
-if (!localStorage.getItem('counter')) {
-    localStorage.setItem('counter', Number(0));
+//add a variable 'cookieCount' to local storage if it does not exist.
+if (!localStorage.getItem('cookieCount')) {
+    localStorage.setItem('cookieCount', Number(0));
 }
 
 //let there be a variable called 'cookieRate' which is the rate that
@@ -17,39 +17,43 @@ if (cookieRate > Number(0)) {
 }
 
 //Add something to the cookie count.
-let counter = localStorage.getItem('counter');
+let cookieCount = localStorage.getItem('cookieCount');
 function add() {
-    counter++;
-    document.querySelector('span').innerHTML = counter;
-    localStorage.setItem('counter', counter);
-
+    cookieCount++;
+    document.querySelector('#cookieCount').innerHTML = cookieCount;
+    localStorage.setItem('cookieCount', cookieCount);
 }
 
 //Set article to value from local storage automatically upon refresh
 document.addEventListener('DOMContentLoaded', function() {
-    document.querySelector('span').innerHTML = localStorage.getItem('counter');
+    document.querySelector('#cookieCount').innerHTML = localStorage.getItem('cookieCount');
+    document.querySelector('#cookieRate').innerHTML = localStorage.getItem('cookieRate');
 });
 
 //Increase the rate of cookie addition by 1 per second.
 function add_factory() {
-    let rate = localStorage.getItem('cookieRate');
-    localStorage.setItem('cookieRate', Number(rate)+1);
+    cookieRate++;
+    document.querySelector('#cookieRate').innerHTML = localStorage.getItem('cookieRate');
+    localStorage.setItem('cookieRate', cookieRate+1);
 }
 
 //Increase the rate of cookie addition by 2 per second.
 function add_grandma() {
-    let rate = localStorage.getItem('cookieRate');
-    localStorage.setItem('cookieRate', Number(rate)+1);
+    cookieRate++;
+    document.querySelector('#cookieRate').innerHTML = localStorage.getItem('cookieRate');
+    localStorage.setItem('cookieRate', cookieRate+2);
 }
 
-//Set the counter to zero. For debugging purposes
+//Set the cookieCount to zero. For debugging purposes
 function set_to_zero() {
-    counter = Number(0);
-    localStorage.setItem('counter', Number(0));
-    document.querySelector('span').innerHTML = counter;
+    cookieCount = Number(0);
+    localStorage.setItem('cookieCount', Number(0));
+    document.querySelector('#cookieCount').innerHTML = cookieCount;
 }
 
-//Set the counter to zero. For debugging purposes
+//Set the cookieRate to zero. For debugging purposes
 function set_rate_to_zero() {
+    cookieRate = Number(0);
     localStorage.setItem('cookieRate', Number(0));
+    document.querySelector('#cookieRate').innerHTML = cookieRate;
 }
