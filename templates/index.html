@@ -4,88 +4,91 @@
         <meta name="viewport" content="initial-scale=1, width=device-width">
         <link rel="stylesheet" href="../static/style.css" />
         <title>cookie clicker</title>
+
         <script>
-//add a variable 'cookieCount' to local storage if it does not exist.
-if (!localStorage.getItem('cookieCount')) {
-    localStorage.setItem('cookieCount', Number(0));
-}
+           document.addEventListener('DOMContentLoaded', function() {
+                //add a variable 'cookieCount' to local storage if it does not exist.
+                if (!localStorage.getItem('cookieCount')) {
+                    localStorage.setItem('cookieCount', Number(0));
+                }
 
-//let there be a variable called 'cookieRate' which is the rate that
-//cookies are autonomously added.
-if (!localStorage.getItem('cookieRate')) {
-    localStorage.setItem('cookieRate', Number(0))
-}
+                //let there be a variable called 'cookieRate' which is the rate that
+                //cookies are autonomously added.
+                if (!localStorage.getItem('cookieRate')) {
+                    localStorage.setItem('cookieRate', Number(0));
+                }
 
-//This is the effect of adding an upgrade.
-let cookieRate = localStorage.getItem('cookieRate');
-if (cookieRate > Number(0)) {
-    let realRate = (1000) / (cookieRate);
-    setInterval(add, realRate);
-}
+                //Update the HTML element with these newly constructed values
+                document.querySelector('#cookieCount').innerHTML = localStorage.getItem('cookieCount');
+                document.querySelector('#cookieRate').innerHTML = localStorage.getItem('cookieRate');
 
-//Add something to the cookie count.
-let cookieCount = localStorage.getItem('cookieCount');
-function add() {
-    cookieCount++;
-    document.querySelector('#cookieCount').innerHTML = cookieCount;
-    localStorage.setItem('cookieCount', cookieCount);
-}
+                if (Number(localStorage.getItem('cookieCount')) > 9) {
+                    document.querySelector('#grandma_button').disabled = false;
+                } else {
+                     document.querySelector('#grandma_button').disabled = true;
+                }
+           });
 
-//Set article to value from local storage automatically upon refresh
-document.addEventListener('DOMContentLoaded', function() {
-    document.querySelector('#cookieCount').innerHTML = localStorage.getItem('cookieCount');
-    document.querySelector('#cookieRate').innerHTML = localStorage.getItem('cookieRate');
-});
+            //This is the effect of adding an upgrade.
+            let cookieRate = localStorage.getItem('cookieRate');
+            if (cookieRate > Number(0)) {
+                let realRate = (1000) / (cookieRate);
+                setInterval(add, realRate);
+            }
 
-//Increase the rate of cookie addition by 1 per second.
-function add_factory() {
-    cookieRate++;
-    document.querySelector('#cookieRate').innerHTML = localStorage.getItem('cookieRate');
-    localStorage.setItem('cookieRate', cookieRate+1);
-}
+            //Add something to the cookie count.
+            let cookieCount = localStorage.getItem('cookieCount');
+            function add() {
+                cookieCount++;
+                document.querySelector('#cookieCount').innerHTML = cookieCount;
+                localStorage.setItem('cookieCount', cookieCount);
+            }
 
-//Increase the rate of cookie addition by 2 per second.
-function add_grandma() {
-    cookieRate++;
-    document.querySelector('#cookieRate').innerHTML = localStorage.getItem('cookieRate');
-    localStorage.setItem('cookieRate', cookieRate+2);
-}
+            //Increase the rate of cookie addition by 1 per second.
+            function add_factory() {
+                cookieRate++;
+                document.querySelector('#cookieRate').innerHTML = localStorage.getItem('cookieRate');
+                localStorage.setItem('cookieRate', cookieRate);
+            }
 
-//Set the cookieCount to zero. For debugging purposes
-function set_to_zero() {
-    cookieCount = Number(0);
-    localStorage.setItem('cookieCount', Number(0));
-    document.querySelector('#cookieCount').innerHTML = cookieCount;
-}
+            //Increase the rate of cookie addition by 2 per second.
+            function add_grandma() {
+                cookieRate += 2;
+                document.querySelector('#cookieRate').innerHTML = localStorage.getItem('cookieRate');
+                localStorage.setItem('cookieRate', cookieRate);
+            }
 
-//Set the cookieRate to zero. For debugging purposes
-function set_rate_to_zero() {
-    cookieRate = Number(0);
-    localStorage.setItem('cookieRate', Number(0));
-    document.querySelector('#cookieRate').innerHTML = cookieRate;
-}
+            //Set the cookieCount to zero. For debugging purposes
+            function set_to_zero() {
+                cookieCount = Number(0);
+                localStorage.setItem('cookieCount', Number(0));
+                document.querySelector('#cookieCount').innerHTML = cookieCount;
+            }
+
+            //Set the cookieRate to zero. For debugging purposes
+            function set_rate_to_zero() {
+                cookieRate = Number(0);
+                localStorage.setItem('cookieRate', Number(0));
+                document.querySelector('#cookieRate').innerHTML = cookieRate;
+            }
+
         </script>
+
     </head>
     <body>
         <header>Cookie Clicker</header>
         <nav>
-            <li>
-                <ul>
-                    <li>Cookie Rate: <span id="cookieRate">0</span>
-                    <li>Number of Cookies: <span id="cookieCount">0</span></li>
-                </ul>
-            </li>
+            <ul>
+                <li>Cookie Rate: <span id="cookieRate">-1</span></li>
+                <li>Number of Cookies: <span id="cookieCount">-1</span></li>
+            </ul>
         </nav>
         <section>
             <button type="submit" onclick="add()">Click</button>
         </section>
         <aside>Upgrades
-            <form>
-            <input type="submit" value="add a cookie factory" onclick="add_factory()">
-            </form>
-            <form>
-            <input type="submit" value="Add grandma" onclick="add_grandma()">
-            </form>
+            <button id="factory_button" type="submit" onclick="add_factory()" disabled>Add cookie Factory</button>
+            <button id="grandma_button" type="submit" onclick="add_grandma()" disabled>Add Grandma</button>
         </aside>
         <footer>This for debugging purposes:
             <form>
